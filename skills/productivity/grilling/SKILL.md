@@ -7,21 +7,22 @@ Interview the user relentlessly until you reach a shared understanding. Map this
 
 Work the tree in **rounds**. The **frontier** is every decision whose prerequisites are already settled: the questions you can ask _now_ without guessing at answers you haven't heard yet. Ask the whole frontier in one round: number each question and give your recommended answer. Then wait for the user's answers before the next round.
 
-Format a round like so:
+Ask each round with the **AskUserQuestion** tool, never as a numbered list in chat (fall back to the text format below only when that tool is unavailable):
+
+- One question per frontier decision, at most 4 per call; if the frontier is larger, ask the most fundamental 4 first and the rest in the next call of the same round.
+- Each question offers your **recommended answer first**, its label ending in "(Recommended)", plus **2-3 real alternatives** — distinct, mutually exclusive choices, each with a one-line description of its trade-off. The tool adds the free-text "Other" option on its own; never add one yourself.
+- Each question must stand on its own: say in its body what you found that it depends on.
+- Write questions and options in the user's language.
+
+Text fallback:
 
 ```
-❓ **Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-➡️ <your recommended answer>
-
----
-
-❓ **Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
+❓ **Q1** - **<question title>**: <question body>
 
 ➡️ <your recommended answer>
 ```
 
-Word each question so "yes" accepts your recommended answer.
+Word each question so accepting the first option accepts your recommendation.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
